@@ -1982,7 +1982,7 @@ section,
 # Call To Action Section
 --------------------------------------------------------------*/
 .call-to-action {
-  padding: 0;
+  padding-top: 50px;
   margin-top: 6rem;
 }
 
@@ -1990,6 +1990,14 @@ section,
   padding: 80px;
   background: color-mix(in srgb, var(--accent-color), transparent 10%);
   border-radius: 15px;
+}
+
+.differ-bg {
+  background: color-mix(in srgb, var(--accent-color), transparent 10%);
+}
+
+.diff-cont {
+  background: var(--background-color) !important;
 }
 
 @media (max-width: 992px) {
