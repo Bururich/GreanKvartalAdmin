@@ -3,7 +3,8 @@
 * URL: https://bootstrapmade.com/php-email-form/
 * Author: BootstrapMade.com
 */
-(function () {
+/*
+ (function () {
   "use strict";
 
   let forms = document.querySelectorAll('.php-email-form');
@@ -83,3 +84,50 @@
   }
 
 })();
+*/
+
+document.querySelector('.php-email-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const token = '8115519916:AAHvJ5AQ91ryXoGFaV-MsN7yqCTgQ8UoVM4';
+  const chatId = '786684867';
+  const form = this;
+  const formData = new FormData(form);
+
+  let message = '📩 Нове повідомлення з сайту:\n';
+
+  for (let [key, value] of formData.entries()) {
+    const input = form.querySelector(`[name="${key}"]`);
+    const wrapper = input?.closest('.form-field');
+
+    // Пропускаем, если родитель имеет класс form-email или form-subject
+    if (wrapper?.classList.contains('form-email') || wrapper?.classList.contains('form-subject')) {
+      continue;
+    }
+
+    message += `🔹 ${key}: ${value}\n`;
+  }
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      chat_id: chatId,
+      text: message
+    })
+  })
+  .then(res => {
+    if (res.ok) {
+      form.querySelector('.sent-message').classList.add('d-block');
+      form.reset();
+    } else {
+      form.querySelector('.error-message').textContent = 'Помилка при відправці';
+      form.querySelector('.error-message').classList.add('d-block');
+    }
+  })
+  .catch(err => {
+    form.querySelector('.error-message').textContent = 'Помилка з’єднання';
+    form.querySelector('.error-message').classList.add('d-block');
+    console.error(err);
+  });
+});

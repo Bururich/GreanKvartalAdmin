@@ -87,6 +87,8 @@ h6 {
   font-family: var(--heading-font);
 }
 
+
+
 /* PHP Email Form Messages
 ------------------------------*/
 .php-email-form .error-message {
@@ -178,7 +180,7 @@ h6 {
   color: var(--accent-color);
   padding: 0 8px;
   display: inline-block;
-  font-size: 18px;
+  font-size: 15px;
   transition: 0.3s;
 }
 
@@ -201,7 +203,7 @@ h6 {
 
 .header .mobile-nav-toggle {
   position: fixed;
-  top: 20px;
+  top: 43px;
   right: 5px;
 }
 
@@ -1159,6 +1161,32 @@ section,
   padding-top: 30px;
   font-family: var(--default-font);
   font-size: 46px;
+}
+
+@media (max-width: 768px) {
+  .season-text-cont h1 {
+    font-size: 43px;
+    width: 100%;
+    height: 90px;
+  }
+  
+  .season-text-cont p {
+    font-size: 30px;
+    width: 100%;
+    padding-top: 0px;
+  }
+
+  .season-offers  {
+    height: 250px;
+  }
+
+  .season-container {
+    height: 150px;
+  }
+  .season-text-cont {
+    height: 150px;
+    width: 100%;
+  }
 }
 /*--------------------------------------------------------------
 # About Section
@@ -4008,6 +4036,11 @@ section,
   --subtle-border: 1px solid color-mix(in srgb, var(--default-color), transparent 92%);
 }
 
+.portfolio-details .container {
+  display: flex;
+  justify-content: center;
+}
+
 .portfolio-details .project-hero {
   margin-bottom: var(--section-spacing);
 }
@@ -4072,6 +4105,8 @@ section,
 
 .portfolio-details .visual-showcase {
   margin-bottom: var(--section-spacing);
+  margin-top: 50px;
+  width: 50%;
 }
 
 .portfolio-details .visual-showcase .main-visual {
